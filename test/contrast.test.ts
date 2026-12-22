@@ -1,34 +1,30 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
+import { contrast } from "../src/color";
 
 const css = readFileSync(new URL("../src/tokens.css", import.meta.url), "utf8");
-const token = (name: string) => {
-  const hex = css.match(new RegExp(`--ds-${name}: (#[0-9a-f]{6})`))?.[1];
-  if (!hex) throw new Error(`Missing token: ${name}`);
-  return hex;
+const block = (selector: string) => {
+  const start = css.indexOf(`${selector} {`);
+  if (start < 0) throw new Error(`Missing block: ${selector}`);
+  return Object.fromEntries([...css.slice(start, css.indexOf("}", start)).matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]));
 };
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrast = (a: string, b: string) => {
-  const [hi, lo] = [luminance(token(a)), luminance(token(b))].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
+const themes = ["soji", "triimz", "torqo"].flatMap((s) => {
+  const light = block(`[data-system="${s}"]`);
+  return [[`${s} light`, light], [`${s} dark`, { ...light, ...block(`[data-system="${s}"][data-theme="dark"]`) }]] as [string, Record<string, string>][];
+});
 
-// WCAG 2.1 AA: 4.5:1 for text, 3:1 for control borders and focus.
-test.each([
-  ["ink", "surface", 4.5],
-  ["ink", "tint", 4.5],
-  ["subtle", "surface", 4.5],
-  ["subtle", "tint", 4.5],
-  ["accent", "surface", 4.5],
-  ["danger", "surface", 4.5],
-  ["line", "surface", 3],
-  ["focus", "surface", 3],
-])("%s on %s reaches %s:1", (fg, bg, min) => {
-  expect(contrast(fg, bg)).toBeGreaterThanOrEqual(min);
+// WCAG 2.1 AA: 4.5:1 for text, 3:1 for control borders, focus and graphics.
+const text: [string, string][] = [
+  ...["bg", "surface", "surface-2", "raised", "frame"].flatMap((b) => ["fg", "fg-2", "fg-3"].map((f) => [f, b] as [string, string])),
+  ["accent-text", "surface"], ["accent-text", "bg"], ["accent-text", "accent-soft"], ["fg-2", "accent-soft"], ["fg", "surface-3"],
+  ["on-action", "action"], ["on-action", "action-hover"], ["on-action", "action-press"], ["on-danger", "danger-action"],
+  ["ok", "ok-soft"], ["ok", "surface"], ["warn", "warn-soft"], ["danger", "danger-soft"], ["danger", "surface"], ["on-toast", "toast"], ["toast-action", "toast"],
+];
+const graphics: [string, string][] = [["border-control", "surface"], ["border-control", "bg"], ["accent", "surface"], ["accent", "bg"]];
+
+describe.each(themes)("%s", (name, t) => {
+  const staff = name.startsWith("triimz") ? Array.from({ length: 8 }, (_, i) => i + 1) : [];
+  const info: [string, string][] = t.info ? [["info", "info-soft"]] : [];
+  test.each([...text, ...info, ...staff.flatMap((n) => [["fg", `staff-${n}-soft`], ["fg-2", `staff-${n}-soft`]] as [string, string][])])("text %s on %s", (f, b) => expect(contrast(t[f], t[b])).toBeGreaterThanOrEqual(4.5));
+  test.each([...graphics, ...staff.map((n) => [`staff-${n}`, "surface"] as [string, string])])("graphic %s on %s", (f, b) => expect(contrast(t[f], t[b])).toBeGreaterThanOrEqual(3));
 });

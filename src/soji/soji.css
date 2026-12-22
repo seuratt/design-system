@@ -1,0 +1,24 @@
+.soji-wrap { height: 100%; }
+.soji { height: 100%; display: grid; grid-template-columns: 208px minmax(0, 1fr); background: var(--frame); }
+.soji-nav { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; }
+.soji-logo { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 0 14px 6px; border-radius: 9px; background: var(--action); color: var(--on-action); font-weight: 700; }
+[data-system] .soji-nav button { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-md); background: none; color: var(--fg-2); font-size: 14px; font-weight: 500; text-align: left; transition: background-color var(--quick) var(--ease); }
+[data-system] .soji-nav button:hover { background: var(--surface-3); } [data-system] .soji-nav button[aria-current] { background: var(--surface); color: var(--fg); } .soji-nav button[aria-current] svg { color: var(--accent-text); }
+.soji-credits { margin-top: auto; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); } .soji-credits > span { display: block; height: 4px; margin-top: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; } .soji-credits i { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform var(--slow) var(--ease); }
+.soji-main { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 8px 8px 8px 0; border-radius: var(--r-lg); background: var(--bg); overflow: hidden; } .soji-main[data-docked] { grid-template-columns: minmax(0, 1fr) minmax(340px, 44%); }
+.soji-page { padding: 26px 24px 80px; overflow-y: auto; animation: rise var(--slow) var(--ease); } .soji-narrow { max-width: 640px; margin: 0 auto; }
+.soji-display { font-size: 28px; line-height: 34px; font-weight: 650; letter-spacing: -.025em; } .soji-sub { margin: 4px 0 18px; } .soji-gap { margin-bottom: 16px; }
+.soji-coach { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; } .soji-coach img { flex: none; object-fit: contain; } .soji-coach p { padding: 12px 16px; border: 1px solid var(--border-strong); border-radius: var(--r-lg); border-bottom-left-radius: 4px; background: var(--surface); }
+.soji-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 12px; } .soji-filters .field { flex: 1 1 200px; } .soji-count { margin-bottom: 8px; }
+.soji-detail { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--border-strong); background: var(--surface); animation: dock var(--slow) var(--ease); }
+.soji-detail > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 12px 14px 18px; border-bottom: 1px solid var(--border); } .soji-detail > header .title { font-size: 18px; line-height: 24px; } [data-system] .soji-detail h2:focus { outline: 0; }
+.soji-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 18px 24px; } .soji-scroll > * + * { margin-top: 22px; } .soji-tags { display: flex; flex-wrap: wrap; gap: 6px; } .soji-stack { display: grid; gap: 10px; }
+.soji-fit { display: flex; gap: 16px; align-items: flex-start; } .soji-fit ul { display: grid; gap: 4px; }
+.soji-detail > footer { display: flex; align-items: flex-start; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border); } .soji-detail > footer > :first-child { flex: 1; } .soji-detail .btn-with-reason .btn { width: 100%; }
+
+@container screen (max-width: 760px) {
+  .soji { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .soji-main { margin: 0; border-radius: 0; order: -1; } .soji-main[data-docked] { grid-template-columns: minmax(0, 1fr); }
+  .soji-page { padding: 20px 16px 90px; } .soji-detail { position: absolute; inset: 0; z-index: 5; border: 0; animation-name: sheet; }
+  .soji-nav { flex-direction: row; padding: 6px; border-top: 1px solid var(--border-strong); } .soji-logo, .soji-credits { display: none; } [data-system] .soji-nav button { flex: 1; flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0; font-size: 12px; } [data-system] .soji-nav button[aria-current] { background: none; color: var(--accent-text); }
+  .soji-wrap .toast-slot { bottom: 76px; }
+}

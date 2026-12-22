@@ -1,22 +1,34 @@
-# Delivery choice
+# Design systems for SOJI, Triimz and Torqo
 
-A checkout step where someone picks a delivery option. I use it to show how I take one component through its awkward states. The shop and its prices are fictional.
+The visual systems behind three products I built, as working screens you can use.
 
-[Open the Storybook](https://seuratt.github.io/design-system/)
+[Open the site](https://seuratt.github.io/design-system/) · [Storybook](https://seuratt.github.io/design-system/storybook/)
 
-## What to look at
+| Product | What it is | What to try |
+| --- | --- | --- |
+| **SOJI** | A job search app where AI suggests changes to a CV | Prepare an application and decide on each suggestion |
+| **Triimz** | Bookings for barbershops | Mark a booking as missed, book its time again, then pick a difficult brand colour |
+| **Torqo** | The back office of a car stand | Change the numbers of a purchase and follow the calculation |
 
-- **An option sells out after it was chosen.** The form drops the selection and asks for another one. It never submits something the shop can't deliver.
-- **Someone continues without choosing.** The error appears with the group and focus moves to the first available option. Choosing one clears the message.
-- **Keyboard use.** The options are native radio buttons, so arrow keys and screen reader announcements come from the browser.
+The products are private, so I rewrote these screens from scratch. They follow the same look and rules, with made-up people, companies and prices. In the products each system is its own library. Here they share one set of components, which keeps the example small and shows what changes between them.
 
 ## Decisions
 
-`ChoiceGroup` knows about labels, selection and errors. `Delivery` knows what can be sold. Keeping stock rules out of the group means it could be used for another choice without carrying checkout logic.
+**AI suggests, the person decides.** SOJI says what a preparation costs before it runs. Each change shows before, after and the reason, and the application can't be marked as applied while any is undecided. If the CV doesn't show a skill, the interface asks.
 
-Unavailable options stay visible with a dashed border and the word “Unavailable”. Colour alone would be easy to miss. The trade-off is a longer list when a lot is out of stock.
+**Undo before confirm.** Saving a job, closing a booking or moving a lead happens at once and can be undone.
 
-Colours live in [`tokens.css`](src/tokens.css). A test reads that file and fails if a text pair falls below 4.5:1, or a border or focus ring below 3:1.
+**Status never depends on colour.** Triimz stripes a booking that needs confirming and crosses out a missed one. Torqo writes every status in words.
+
+**Any shop colour has to work.** Triimz shops choose their own colour. [`shopTheme`](src/triimz/logic.ts) finds a readable shade for text and adds an outline when a button would disappear. A test runs it over 512 colours on light and dark pages.
+
+**One set of token names.** Components read names such as `--surface` and `--action` from [`tokens.css`](src/tokens.css). Each product fills them in for light and dark. I darkened or lightened a few of the original colours to reach the contrast the tests ask for.
+
+## Checks
+
+- Contrast for every text and control pair, in all six themes
+- The SOJI flow from cost to undo, Triimz overlaps and shifts, and the Torqo calculation
+- axe on every screen
 
 ## Run it
 
@@ -24,13 +36,14 @@ Requires Node 22.17 or later.
 
 ```sh
 npm ci
+npm run dev
 npm test
 npm run storybook
 ```
 
 ## Limits
 
-This is one component and its tokens, not a full library. It has no dark theme. The automated checks cover behaviour, contrast and common accessibility errors. I haven’t tested it with people who use a screen reader.
+There is no server, so the AI steps and suggestions are scripted. This is a selection of each system, not all of it. I haven't tested it with people who use a screen reader.
 
 Built with AI coding tools.
 
