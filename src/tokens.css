@@ -1,0 +1,70 @@
+:root {
+  --ds-ink: #142d32;
+  --ds-subtle: #496168;
+  --ds-surface: #ffffff;
+  --ds-accent: #006956;
+  --ds-tint: #edf9f2;
+  --ds-line: #75898e;
+  --ds-danger: #9b2425;
+  --ds-focus: #2067c1;
+  --ds-radius: 12px;
+  --ds-gap: 1rem;
+}
+
+.ds-shipping {
+  box-sizing: border-box;
+  width: min(100%, 480px);
+  margin: auto;
+  padding: clamp(16px, 5vw, 36px);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+.ds-step { margin: 0 0 0.75rem; color: var(--ds-accent); font-size: 0.875rem; font-weight: 650; }
+
+.ds-group { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.ds-group legend {
+  margin-bottom: 1.4rem;
+  padding: 0;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.13;
+}
+.ds-group [role="alert"] { color: var(--ds-danger); }
+
+.ds-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: var(--ds-gap);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  cursor: pointer;
+}
+.ds-option:has(:checked) {
+  border-color: var(--ds-accent);
+  background: var(--ds-tint);
+  box-shadow: inset 0 0 0 1px var(--ds-accent);
+}
+.ds-option:has(:disabled) { border-style: dashed; color: var(--ds-subtle); cursor: not-allowed; }
+.ds-option input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--ds-accent); }
+.ds-option small { display: block; margin-top: 0.2rem; font-size: 0.875rem; color: var(--ds-subtle); }
+
+.ds-shipping button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.9rem var(--ds-gap);
+  border: 0;
+  border-radius: var(--ds-radius);
+  background: var(--ds-ink);
+  color: var(--ds-surface);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ds-option:has(:focus-visible),
+.ds-shipping button:focus-visible { outline: 3px solid var(--ds-focus); outline-offset: 3px; }
+.ds-shipping output:not(:empty) { display: block; padding-top: var(--ds-gap); color: var(--ds-accent); }

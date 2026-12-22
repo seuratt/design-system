@@ -1,0 +1,6 @@
+node_modules/
+storybook-static/
+*.log
+.DS_Store
+.env*
+.storybook/storybook.lock
